@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "client/dist"
+
+# Serve the single-page app for client-side routes (react-router)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
