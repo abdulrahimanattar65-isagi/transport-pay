@@ -1,0 +1,103 @@
+==========================================================
+  TRANSPORTPAY - Trip, Labour Payment & Company Billing
+  (React + Express version)
+==========================================================
+
+---------------- 1. FIRST TIME INSTALL (one time) ----------------
+1. Install Node.js: open https://nodejs.org and download the "LTS"
+   version. Open the downloaded file and click Next > Next > Finish.
+2. Unzip this folder: right-click TransportPay-React.zip > Extract All.
+   (Do not run it from inside the zip.) For example to C:\TransportPay
+3. Double-click  START-Windows.bat
+   (the first time it needs internet for about 1 minute to install)
+   If Windows says "Windows protected your PC": click More info > Run anyway.
+   If Windows asks about the firewall: click Allow.
+4. The browser opens by itself. If not, open:  http://localhost:5000
+
+Login:  username  admin     password  admin123
+You will be asked to set your own new password.
+
+Keep the black window open while working. Close it to stop.
+Tip: right-click START-Windows.bat > Send to > Desktop (create shortcut).
+
+---------------- 2. USE ON MOBILE PHONE ----------------
+Phone and computer must be on the same Wi-Fi.
+The black window shows a line like:
+   On phone (same Wi-Fi):   http://192.168.1.5:5000
+Type that address in the phone's Chrome. Add it to Home Screen.
+
+---------------- 3. SETUP (Admin, one time) ----------------
+Go to  Setup  and fill in this order:
+  1) Cities            (Dharwad, Hubli, Belgaum ...)
+  2) Vehicle types     (Tata Ace, 407 ...)
+  3) Rate Chart        (fixed charge for each city + vehicle type)
+  4) Labour / Drivers  (name, phone for WhatsApp, UPI)
+  5) Vehicles          (number, type, usual driver)
+  6) Companies         (customers for billing)
+Then  Setup > Settings : business name, address, GST, bank details.
+Then  Setup > Users    : create a login for office staff and tick their rights.
+
+Want to practise first?  Setup > Settings > "Load sample data".
+After practice: Setup > Settings > type DELETE > "Erase all data".
+
+---------------- 4. DAILY WORK ----------------
+NEW TRIP:    Home > "New Trip (LR)" > choose vehicle + city
+             > charge fills by itself > Save.
+             Petrol advance given at loading? Type it on the same screen.
+PAY LABOUR:  Home > "Pay Labour" > choose name > amount > PhonePe/Canara/Cash
+             > Save. The balance updates at once. No need to enter it again.
+             Advance before any trip? Leave LR No empty. It is taken off
+             his next trips automatically.
+SEARCH:      Type LR No, vehicle number or name in the search box on Home.
+"WHEN WAS I PAID?":  Labour > click name > Share on WhatsApp / Print.
+
+---------------- 5. MONTH END ----------------
+Home > "Month-End Settlement" > choose month.
+Every person's trips, paid amount and pending amount is shown.
+Click "Pay now" > check the trip list > enter UTR > "Pay & mark all trips paid".
+Anything not paid moves to next month automatically.
+
+---------------- 6. COMPANY BILL ----------------
+Home > "New Bill" > choose company (and dates) > tick LRs
+> choose GST % (0 if no GST) > Create bill.
+Print / Save as PDF, WhatsApp or Email from the bill page.
+When the company pays: open the bill > enter amount > Save payment received.
+
+---------------- 7. REPORTS ----------------
+Reports menu: daily summary, credit/debit, payment mode (to match
+PhonePe/bank statement), trip, vehicle-wise, city-wise, labour ledger,
+pending to labour, advances, month-end, company billing, activity log.
+Every report: choose dates > Print/PDF or Download Excel.
+
+---------------- 8. SAFETY ----------------
+* A backup is made automatically every day in the  data\backups  folder.
+* Once a week: Setup > Settings > "Download backup now" and keep it on
+  a pen drive / Google Drive.
+* Deleted entries go to Setup > Recycle Bin (Admin can restore them).
+* Admin can see who changed what in Setup > Activity log.
+* ALL your data is inside the  data  folder. Never delete it.
+  To move to a new computer: copy the whole TransportPay folder.
+
+---------------- 9. KANNADA ----------------
+Click "ಕನ್ನಡ" at the top to switch. Click "English" to go back.
+(The Kannada words are in client/src/kannada.js. Please have a Kannada
+ speaker check them.)
+
+==========================================================
+  FOR DEVELOPERS
+==========================================================
+Needs Node.js 22.13 or newer (uses the built-in node:sqlite database,
+so there is nothing to compile).
+
+  server/        Express API (index.js = routes, logic.js = money
+                 calculations and reports, db.js = database, xlsx.js =
+                 Excel export/import, demo.js = sample data)
+  client/src/    React screens (pages/), shared parts (ui.jsx), api.js
+  client/dist/   Built screens served by Express (already built)
+  data/          Database, receipts, backups (created on first run)
+
+Develop:   npm install        (installs React, Vite etc.)
+           npm run dev        (API on :5000, screens on http://localhost:5173)
+Build:     npm run build      (writes client/dist)
+Run:       npm start          (http://localhost:5000)
+Port:      set PORT=6000 before starting to use another port.
