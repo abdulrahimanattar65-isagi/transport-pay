@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "client/dist"
+
+# Single-page app fallback so React Router routes load on refresh / direct links
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
